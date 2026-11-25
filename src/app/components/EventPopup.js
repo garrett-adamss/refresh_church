@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { X } from 'lucide-react'
 import Link from 'next/link'
 
-export default function EventPopup({ id, imageUrl, eventUrl, delay = 4000, endDate }) {
+export default function EventPopup({ id, imageUrl, eventUrl, delay = 4000, startDate, endDate }) {
   const [isVisible, setIsVisible] = useState(false)
   const [aspectRatio, setAspectRatio] = useState(1)
   const [dimensions, setDimensions] = useState({ width: '90vw', height: 'auto' })
@@ -13,11 +13,11 @@ export default function EventPopup({ id, imageUrl, eventUrl, delay = 4000, endDa
     const now = new Date()
     const endDateTime = new Date(endDate)
 
-    if (!hasSeenPopup && now < endDateTime) {
+    if (!hasSeenPopup && (!startDate || now >= new Date(startDate)) && now < endDateTime) {
       const timer = setTimeout(() => setIsVisible(true), delay)
       return () => clearTimeout(timer)
     }
-  }, [id, delay, endDate])
+  }, [id, delay, startDate, endDate])
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -88,7 +88,7 @@ export default function EventPopup({ id, imageUrl, eventUrl, delay = 4000, endDa
           <div className="relative w-full h-full">
             <Image
               src={imageUrl}
-              alt="Event image"
+              alt="Starry Nights: Christmas at Refresh, December 23 at 5 and 6:30 PM"
               layout="fill"
               objectFit="contain"
               className="rounded-lg draggable-none"

@@ -51,10 +51,11 @@ export default function HomePage() {
 
       <div className="container mx-auto px-2 sm:px-4 py-8 ">
         <EventPopup
-          easter-test
-          imageUrl="/photos/popup/worship-night-2026.webp"
-          eventUrl="/"
-          endDate={new Date('2026-02-02T02:00:00.000Z')} // 02-01-2026 @ 7:00 PM MST
+          id="christmas-2026"
+          imageUrl="/photos/christmas/starry-nights-2026.png"
+          eventUrl="/christmas"
+          startDate="2026-11-28T00:00:00-07:00"
+          endDate="2026-12-24T00:00:00-07:00"
         />
         {/* Main */}
         <div className="flex flex-wrap gap-4 justify-center mb-4">
