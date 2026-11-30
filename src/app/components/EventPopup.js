@@ -32,7 +32,7 @@ export default function EventPopup({ id, imageUrl, eventUrl, delay = 4000, start
           
           // Calculate dimensions that fit within viewport
           const calculateDimensions = () => {
-            const maxWidth = Math.min(window.innerWidth * 0.9, 600)
+            const maxWidth = Math.min(window.innerWidth * 0.9, window.innerWidth >= 1024 ? 1000 : 600)
             const maxHeight = window.innerHeight - 32 // Account for padding (2rem = 32px)
             
             // Calculate width and height based on aspect ratio
@@ -69,7 +69,7 @@ export default function EventPopup({ id, imageUrl, eventUrl, delay = 4000, start
 
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-end justify-center z-[214748363612] p-4">
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[214748363612] p-4">
       <div 
         className="relative bg-white rounded-lg shadow-lg overflow-hidden" 
         style={{
