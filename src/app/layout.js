@@ -29,8 +29,14 @@ export const metadata = {
 };
 
 export default async function RootLayout({ children }) {
-  const supabase = await createClient();
-  const { data: schemas } = await supabase.from("site_schemas").select("schema_json").eq("enabled", true);
+  let schemas = [];
+  const localWithoutSupabase = process.env.NODE_ENV === "development" &&
+    (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+  if (!localWithoutSupabase) {
+    const supabase = await createClient();
+    const { data } = await supabase.from("site_schemas").select("schema_json").eq("enabled", true);
+    schemas = data ?? [];
+  }
 
   return (
     <html lang="en">

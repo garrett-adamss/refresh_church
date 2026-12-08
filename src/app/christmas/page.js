@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { InfinitePhotoScroll } from "../components/InfinitePhotoScroll";
 import GoogleReviewsCarousel from "../components/GoogleReviewsCarousel";
+import DirectionsButton from "./DirectionsButton";
 
 export default function ChristmasPage() {
   return (
@@ -37,6 +38,7 @@ export default function ChristmasPage() {
                   3650 N Owyhee Storm Ave, Meridian, ID 83646
                 </a>
               </p>
+              <DirectionsButton />
               <p className="text-lg">
               Remembering the reason for the season. Come join Refresh Church as we celebrate Christmas on Dec 23rd. Lots to do and be a part of this year. There will be a photo booth, REFRESHments, Christmas music, a kids’ program and choir, and a Christmas message with a candlelight ending. Services will last about an hour and have a &quot;come as you are&quot; feel. Bring the whole family and invite a friend. <strong className="text-[#a51c27]">Childcare is provided for children ages 3 and younger.</strong>
               </p>

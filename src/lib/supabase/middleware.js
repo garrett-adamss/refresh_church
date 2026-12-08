@@ -2,6 +2,15 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse } from 'next/server';
 
 export async function updateSession(request) {
+  // Allow public pages to be previewed locally without backend credentials.
+  // Protected routes stay unavailable rather than bypassing authentication.
+  if (process.env.NODE_ENV === 'development' &&
+      (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)) {
+    if (/^\/(admin|auth)(\/|$)/.test(request.nextUrl.pathname)) {
+      return new NextResponse('Supabase is not configured for local development.', { status: 503 })
+    }
+    return NextResponse.next({ request })
+  }
   let supabaseResponse = NextResponse.next({
     request,
   })
