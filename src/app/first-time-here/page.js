@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Carousel } from "react-responsive-carousel";
 import "react-responsive-carousel/lib/styles/carousel.min.css"; // Import the carousel styles
-import Head from "next/head";
 
 const FaqData = [
   {
@@ -182,20 +181,6 @@ function FirstTimeHereCard({ item }) {
 export default function FirstTimeHere() {
   return (
     <>
-      {/* Meta title and description for SEO */}
-      <Head>
-        <title>Discover Community at Refresh - A Non-Denominational Church</title>
-        <meta
-          name="description"
-          content="Experience a non-denominational church in Meridian, ID where every person is refreshed & every purpose is discovered. Explore services, kids ministry, and more."
-        />
-      </Head>
-      {/* Invisible h tags for SEO */}
-      <div className="hidden">
-        <h1>First Time at Refresh Church?</h1>
-        <h2>What to Expect at our Non-Denominational Church in Meridian, ID.</h2>
-        <h3></h3>
-      </div>
 
       <div className="container mx-auto px-8 sm:px-36 py-12">
 
@@ -254,7 +239,7 @@ export default function FirstTimeHere() {
             draggable="false"
           />
           <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
-            <h3 className="text-white sm:text-7xl text-5xl font-bold max-[473px]:text-4xl z-100">First Time Here?</h3>
+            <h1 className="text-white sm:text-7xl text-5xl font-bold max-[473px]:text-4xl z-100">Your First Visit to Refresh Church in Meridian</h1>
           </div>
         </div>
 

@@ -3,7 +3,6 @@
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import Head from "next/head";
 import { slugify } from "@/lib/utils";
 
 export default function Sermons() {
@@ -94,26 +93,13 @@ export default function Sermons() {
 
   return (
     <>
-      <Head>
-        <title>Watch Christian Sermons Online - Refresh Church in Meridian</title>
-        <meta
-          name="description"
-          content="Watch inspiring sermons from Refresh Church in Meridian, ID. Connect with our Christian community online and grow in your faith journey. Join us online now!s"
-        />
-      </Head>
-
-      <div className="hidden">
-        <h1>Christian Sermons from Refresh Church in Meridian, ID</h1>
-        <h2></h2>
-        <h3></h3>
-      </div>
       
       <section className="w-full py-8 md:py-10 lg:py-12">
         <div className="container mx-auto px-8 md:px-24 lg:px-32 space-y-12">
 
-          <h2 className="text-3xl font-bold text-gray-900 tracking-tighter md:text-4xl">
-            Sermons
-          </h2>
+          <h1 className="text-3xl font-bold text-gray-900 tracking-tighter md:text-4xl">
+            Sermons from Refresh Church
+          </h1>
           {loading ? (
             <div className="relative w-full aspect-video overflow-hidden rounded-xl shadow-lg bg-gray-300 animate-pulse "></div>
           ) : latestVideo && (

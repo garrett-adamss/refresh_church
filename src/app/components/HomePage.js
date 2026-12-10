@@ -2,11 +2,9 @@
 import { ArrowUpRight, Boxes, Cable, Calendar, Handshake, Shapes, Tv, Users, Waves } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import Home from "../page";
 import HomeEventCard from "./HomeEventCard";
 import { useState, useEffect } from "react";
 import EventPopup from "./EventPopup";
-import Head from "next/head";
 
 export default function HomePage() {
   const [events, setEvents] = useState([]);
@@ -34,14 +32,6 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Meta title and description for SEO */}
-      <Head>
-        <title>Refresh Church in Meridian, ID - Find Faith & Community</title>
-        <meta
-          name="description"
-          content="Experience faith and community at Refresh Church, a non-denominational church in Meridian, ID. Join us Sundays @ 9 & 10:30 AM at Owyhee High School. Visit us!"
-        />
-      </Head>
       {/* Invisible h tags */}
       {/* <div className="hidden">
         <h1>Welcome to Refresh Church in Meridian, ID</h1>
@@ -57,6 +47,7 @@ export default function HomePage() {
           startDate="2026-11-28T00:00:00-07:00"
           endDate="2026-12-24T00:00:00-07:00"
         />
+        <h1 className="text-3xl font-bold text-gray-900 mb-4">A Church in Meridian Where You Can Grow in Faith</h1>
         {/* Main */}
         <div className="flex flex-wrap gap-4 justify-center mb-4">
           <div className="bg-white shadow-md rounded-2xl w-full sm:aspect-17/9 aspect-square relative overflow-hidden">

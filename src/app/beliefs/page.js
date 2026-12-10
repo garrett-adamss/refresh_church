@@ -1,4 +1,3 @@
-import Head from "next/head";
 
 export default function Beliefs() {
   const beliefs = [
@@ -20,25 +19,10 @@ export default function Beliefs() {
 
   return (
     <>
-      {/* Meta title and description for SEO */}
-      <Head>
-        <title>Beliefs at Refresh - Bible-Based Church in Meridian, ID</title>
-        <meta
-          name="description"
-          content="​Be refreshed by all that God is doing. Explore the foundational beliefs of our Bible-based, non-denominational church centered on Christ's teachings. Explore!"
-        />
-      </Head>
-
-      {/* Invisible h tags */}
-      <div className="hidden">
-        <h1>Our Beliefs at Refresh Church in Meridian, ID</h1>
-        <h2></h2>
-        <h3></h3>
-      </div>
 
       <div className="container mx-auto px-8 sm:px-36 py-12">
         {/* Page Title */}
-        <h2 className="text-4xl font-bold text-gray-900 tracking-tighter sm:text-4xl md:text-5xl mb-12">Our Beliefs</h2>
+        <h1 className="text-4xl font-bold text-gray-900 tracking-tighter sm:text-4xl md:text-5xl mb-12">What We Believe at Refresh Church</h1>
 
         {/* Hero Blurb */}
         <div className="bg-white shadow-lg rounded-2xl p-8 mb-12 text-center">

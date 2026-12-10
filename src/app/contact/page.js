@@ -4,32 +4,16 @@
 import { useMemo } from "react";
 import Link from "next/link"
 import { Phone } from "lucide-react";
-import Head from "next/head";
 
 export default function Contact() {
   return (
     <>
-      {/* Meta title and description for SEO */}
-      <Head>
-        <title>Sunday Services at 9 & 10:30AM - Refresh Church Meridian, ID</title>
-        <meta
-          name="description"
-          content="Contact Refresh Church in Meridian. Sunday Services start at 9 & 10:30 AM at Owyhee High School. Family-friendly environment with programs for all ages."
-        />
-      </Head>
-
-      {/* Invisible h tags */}
-      <div className="hidden">
-        <h1>Sunday Services at Refresh Church in Meridian, ID</h1>
-        <h2></h2>
-        <h3></h3>
-      </div>
 
       <div className="container mx-auto px-8 sm:px-36 py-12">
         {/* Enhanced Top Section */}
         <div className="bg-primaryDark dark:bg-gray-800 rounded-2xl shadow-lg p-8 mb-12 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left">
           <div className="mb-4 sm:mb-0">
-            <h2 className="text-4xl font-bold text-white dark:text-white tracking-tighter sm:text-4xl md:text-5xl">Let's Connect</h2>
+            <h1 className="text-4xl font-bold text-white dark:text-white tracking-tighter sm:text-4xl md:text-5xl">Refresh Church Service Times, Directions, and Contact</h1>
             <p className="text-xl text-gray-200 dark:text-gray-300">We’d love to get to know you.</p>
           </div>
           <Link href="https://refresh.churchcenter.com/people/forms/214918" target="_blank" rel="noopener noreferrer">
