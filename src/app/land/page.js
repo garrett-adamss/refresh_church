@@ -94,9 +94,11 @@ export default function LandPage() {
       </h1>
       <div className="bg-primaryDark text-white p-6 rounded-lg mb-10 w-full">
         <p className="text-lg text-left">
-          God has made a way for Refresh Church to purchase land in Meridian. We
-          are grateful for this step toward long-term ministry in the Treasure
-          Valley and for everyone who has prayed and given along the way and for everyone believing with us.
+          God has made a way for Refresh Church to purchase land in Meridian for
+          our future church home. We’ve closed on the purchase, and the land is
+          fully paid for. Thank you for praying, giving, and believing with us.
+          We’re grateful for what God has done, and we’re asking Him to guide us
+          in what comes next.
         </p>
       </div>
 
