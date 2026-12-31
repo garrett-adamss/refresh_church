@@ -6,6 +6,9 @@ import HomeEventCard from "./HomeEventCard";
 import { useState, useEffect } from "react";
 import EventPopup from "./EventPopup";
 
+const prayerPopupPreview = process.env.NODE_ENV === "development" &&
+  process.env.NEXT_PUBLIC_PRAYER_POPUP_PREVIEW === "1";
+
 export default function HomePage() {
   const [events, setEvents] = useState([]);
   const [eventsLoading, setEventsLoading] = useState(true);
@@ -41,11 +44,14 @@ export default function HomePage() {
 
       <div className="container mx-auto px-2 sm:px-4 py-8 ">
         <EventPopup
-          id="christmas-2026"
-          imageUrl="/photos/christmas/starry-nights-2026.png"
-          eventUrl="/christmas"
-          startDate="2026-11-28T00:00:00-07:00"
-          endDate="2026-12-24T00:00:00-07:00"
+          id="21-days-of-prayer-2027"
+          imageUrl="/photos/popup/21-days-of-prayer-2027.png"
+          imageAlt="Refresh Church 21 Days of Prayer, January 10–31, 2027. Giving God the first of our year."
+          eventUrl="https://drive.google.com/file/d/1XvmXmah7N1FkxiwfjwKifxpvDgOuuQdT/view?usp=drive_link"
+          linkLabel="Open the 21 Days of Prayer and Scripture Journal PDF for January 10–31, 2027"
+          startDate="2027-01-10T00:00:00-07:00"
+          endDate="2027-01-31T00:00:00-07:00"
+          preview={prayerPopupPreview}
         />
         <h1 className="text-3xl font-bold text-gray-900 mb-4">A Church in Meridian Where You Can Grow in Faith</h1>
         {/* Main */}
