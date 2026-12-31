@@ -3,21 +3,36 @@ import Image from 'next/image'
 import { X } from 'lucide-react'
 import Link from 'next/link'
 
-export default function EventPopup({ id, imageUrl, eventUrl, delay = 4000, startDate, endDate }) {
+export default function EventPopup({
+  id,
+  imageUrl,
+  imageAlt,
+  eventUrl,
+  linkLabel,
+  delay = 4000,
+  startDate,
+  endDate,
+  preview = false,
+}) {
   const [isVisible, setIsVisible] = useState(false)
-  const [aspectRatio, setAspectRatio] = useState(1)
   const [dimensions, setDimensions] = useState({ width: '90vw', height: 'auto' })
 
   useEffect(() => {
     const hasSeenPopup = sessionStorage.getItem(`popup-${id}`)
-    const now = new Date()
+    const startDateTime = startDate ? new Date(startDate) : null
     const endDateTime = new Date(endDate)
+    const canShowPopup = () => {
+      const now = new Date()
+      return preview || ((!startDateTime || now >= startDateTime) && now < endDateTime)
+    }
 
-    if (!hasSeenPopup && (!startDate || now >= new Date(startDate)) && now < endDateTime) {
-      const timer = setTimeout(() => setIsVisible(true), delay)
+    if (!hasSeenPopup && canShowPopup()) {
+      const timer = setTimeout(() => {
+        if (canShowPopup()) setIsVisible(true)
+      }, delay)
       return () => clearTimeout(timer)
     }
-  }, [id, delay, startDate, endDate])
+  }, [id, delay, startDate, endDate, preview])
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -28,7 +43,6 @@ export default function EventPopup({ id, imageUrl, eventUrl, delay = 4000, start
       img.onload = () => {
         if (img.width && img.height) {
           const ratio = img.width / img.height
-          setAspectRatio(ratio)
           
           // Calculate dimensions that fit within viewport
           const calculateDimensions = () => {
@@ -84,14 +98,14 @@ export default function EventPopup({ id, imageUrl, eventUrl, delay = 4000, start
         >
           <X size={24} />
         </button>
-        <Link href={eventUrl} className="block w-full h-full">
+        <Link href={eventUrl} aria-label={linkLabel} className="block w-full h-full">
           <div className="relative w-full h-full">
             <Image
               src={imageUrl}
-              alt="Starry Nights: Christmas at Refresh, December 23 at 5 and 6:30 PM"
-              layout="fill"
-              objectFit="contain"
-              className="rounded-lg draggable-none"
+              alt={imageAlt}
+              fill
+              unoptimized
+              className="object-contain rounded-lg draggable-none"
               draggable="false"
             />
           </div>
